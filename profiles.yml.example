@@ -1,0 +1,22 @@
+# DBT Profile Configuration Example
+#
+# Instructions:
+# 1. Copy this file to 'profiles.yml' in the same directory
+# 2. Update the environment variables in your .env file
+# 3. Make sure DBT_PROFILES_DIR points to this directory
+#
+# For more info: https://docs.getdbt.com/docs/core/connect-data-platform/profiles.yml
+
+datawarehouse:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST_PROD') }}"
+      user: "{{ env_var('DB_USER_PROD') }}"
+      password: "{{ env_var('DB_PASS_PROD') }}"
+      port: "{{ env_var('DB_PORT_PROD') | int }}"
+      dbname: "{{ env_var('DB_NAME_PROD') }}"
+      schema: "{{ env_var('DB_SCHEMA_PROD') }}"
+      threads: "{{ env_var('DB_THREADS_PROD') | int }}"
+      keepalives_idle: 0
